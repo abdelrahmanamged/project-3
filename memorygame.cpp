@@ -1,5 +1,5 @@
-#include "memorygame.h"
 #include <algorithm>
+#include "memorygame.h"
 #include <iostream>
 #include <limits>
 
@@ -57,6 +57,7 @@ namespace bgf
         }
         return moves;
     }
+
     std::vector<std::vector<char>> MemoryBoard::get_display_matrix() const
     {
         std::vector<std::vector<char>> v = board;
