@@ -86,6 +86,5 @@ int main()
         }
     }
 
-    cout << "ya rab A+\n";
-    return 0;
+   
 }
