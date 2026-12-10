@@ -27,6 +27,15 @@ void play_Numerical_Tic_Tac_Toe() {
     bgf::GameEngine<int> game(board, players, ui);
     game.run();
 }
+void FourByFour_Tic_Tac_Toe() {
+    auto board = make_shared<FourByFourBoard>();
+    auto ui = make_shared<FourByFourConsoleUI>();
+
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 void PyramidTTT() {
     auto board = make_shared<PyramidBoard>();
     auto ui = make_shared<PyramidConsoleUI>();
@@ -47,6 +56,8 @@ int main()
             << "1. Memory X-O (3x3)\n"
             << "====================\n"
             << "2. Numerical_Tic_Tac_Toe (3x3)\n"
+            << "====================\n"
+            << "7. FourByFour Tic-Tac-Toe (3x5)\n"
             << "====================\n"
             << "8. Pyramid Tic-Tac-Toe (3x5)\n"
             << "====================\n"
@@ -76,6 +87,9 @@ int main()
         }
         else if (choice == 8) {
             PyramidTTT();
+        }
+        else if (choice == 7) {
+            FourByFour_Tic_Tac_Toe();
         }
         else
         {
