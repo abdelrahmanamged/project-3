@@ -1,6 +1,7 @@
 #include "BoardGame_Framework.h"
 #include "memorygame.h"
 #include "NumericalTTT.h"
+#include"Pyramid TTT.h"
 #include <memory>
 #include <iostream>
 #include <limits>
@@ -26,6 +27,15 @@ void play_Numerical_Tic_Tac_Toe() {
     bgf::GameEngine<int> game(board, players, ui);
     game.run();
 }
+void PyramidTTT() {
+    auto board = make_shared<PyramidBoard>();
+    auto ui = make_shared<PyramidConsoleUI>();
+
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 int main()
 {
@@ -37,6 +47,8 @@ int main()
             << "1. Memory X-O (3x3)\n"
             << "====================\n"
             << "2. Numerical_Tic_Tac_Toe (3x3)\n"
+            << "====================\n"
+            << "8. Pyramid Tic-Tac-Toe (3x5)\n"
             << "====================\n"
             << "0. Exit\n"
             << "Choose a game: ";
@@ -61,6 +73,9 @@ int main()
         else if (choice == 2)
         {
             play_Numerical_Tic_Tac_Toe();
+        }
+        else if (choice == 8) {
+            PyramidTTT();
         }
         else
         {
