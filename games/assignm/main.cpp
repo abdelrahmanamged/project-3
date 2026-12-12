@@ -2,6 +2,7 @@
 #include "memorygame.h"
 #include "NumericalTTT.h"
 #include"Pyramid TTT.h"
+#include"InfinityTTT.h"
 #include <memory>
 #include <iostream>
 #include <limits>
@@ -45,6 +46,15 @@ void PyramidTTT() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void InfinityTTT() {
+    auto board = make_shared<InfinityBoard>();
+    auto ui = make_shared<InfinityConsoleUI>();
+
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 int main()
 {
@@ -60,6 +70,8 @@ int main()
             << "7. FourByFour Tic-Tac-Toe (3x5)\n"
             << "====================\n"
             << "8. Pyramid Tic-Tac-Toe (3x5)\n"
+            << "====================\n"
+            << "9. Infinity_Tic_Tac_Toe (3x3)\n"
             << "====================\n"
             << "0. Exit\n"
             << "Choose a game: ";
@@ -90,6 +102,9 @@ int main()
         }
         else if (choice == 7) {
             FourByFour_Tic_Tac_Toe();
+        }
+        else if (choice == 9) {
+            InfinityTTT();
         }
         else
         {
