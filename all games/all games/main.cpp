@@ -83,6 +83,23 @@ void PyramidTTT() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+// ============================================================================
+//  Hesham Waleed Fawzi 
+// ============================================================================
+void run_MisereTicTacToe() {
+    auto ui = std::make_shared<MisereConsoleUI>();
+    auto players = ui->setup_players();
+    auto board = std::make_shared<MisereXOBoard>();
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+void run_DiamondTicTacToe() {
+    auto ui = std::make_shared<DiamondConsoleUI>();
+    auto players = ui->setup_players();
+    auto board = std::make_shared<DiamondXOBoard>();
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
 
 // ============================================================================
 // Main Menu
@@ -160,11 +177,11 @@ int main()
         }
         else if (choice == 8)
         {
-
+            run_MisereTicTacToe();
         }
         else if (choice == 9)
         {
-
+            run_DiamondTicTacToe();
         }
         else if (choice == 10)
         {
