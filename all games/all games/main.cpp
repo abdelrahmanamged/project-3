@@ -3,8 +3,9 @@
 #include "NumericalTTT.h"
 #include "Pyramid TTT.h"
 #include "InfinityTTT.h"
-#include"FourByFourTTT.h"
-
+#include "FourByFourTTT.h"
+#include "fourinrow.h"
+#include <memory>
 #include "TIC_TAC_TOW_5x5.h"
 #include "word_tic_tac_tow.h"
 #include <cstdlib>
@@ -12,7 +13,7 @@
 #include <iostream>
 #include <limits>
 #include <memory>
-
+#include "sus.h"
 using namespace std;
 
 // ============================================================================
@@ -28,7 +29,8 @@ void memorygame()
     engine.run();
 }
 
-void play_Numerical_Tic_Tac_Toe() {
+void play_Numerical_Tic_Tac_Toe()
+{
     auto board = make_shared<NumericalBoard>();
     auto ui = make_shared<NumericalConsoleUI>();
     auto players = ui->setup_players();
@@ -36,7 +38,8 @@ void play_Numerical_Tic_Tac_Toe() {
     game.run();
 }
 
-void InfinityTTT() {
+void InfinityTTT()
+{
     auto board = make_shared<InfinityBoard>();
     auto ui = make_shared<InfinityConsoleUI>();
     auto players = ui->setup_players();
@@ -45,10 +48,11 @@ void InfinityTTT() {
 }
 
 // ============================================================================
-//  Omar Ayman Mohamed 
+//  Omar Ayman Mohamed
 // ============================================================================
 
-void play_5x5_Tic_Tac_Toe() {
+void play_5x5_Tic_Tac_Toe()
+{
     auto board = std::make_shared<TIC_TAC_TOW_5x5>();
     auto ui = std::make_shared<TIC_TAC_TOW_5x5_UI>();
     auto players = ui->setup_players();
@@ -56,7 +60,8 @@ void play_5x5_Tic_Tac_Toe() {
     engine.run();
 }
 
-void play_Word_Tic_Tac_Toe() {
+void play_Word_Tic_Tac_Toe()
+{
     auto board = std::make_shared<WordTicTacToeBoard>("dic.txt");
     auto ui = std::make_shared<WordTicTacToeUI>();
     auto players = ui->setup_players();
@@ -65,10 +70,11 @@ void play_Word_Tic_Tac_Toe() {
 }
 
 // ============================================================================
-// Yassine Awadallah Bakry 
+// Yassine Awadallah Bakry
 // ============================================================================
 
-void FourByFour_Tic_Tac_Toe() {
+void FourByFour_Tic_Tac_Toe()
+{
     auto board = make_shared<FourByFourBoard>();
     auto ui = make_shared<FourByFourConsoleUI>();
     auto players = ui->setup_players();
@@ -76,7 +82,8 @@ void FourByFour_Tic_Tac_Toe() {
     game.run();
 }
 
-void PyramidTTT() {
+void PyramidTTT()
+{
     auto board = make_shared<PyramidBoard>();
     auto ui = make_shared<PyramidConsoleUI>();
     auto players = ui->setup_players();
@@ -84,19 +91,42 @@ void PyramidTTT() {
     game.run();
 }
 // ============================================================================
-//  Hesham Waleed Fawzi 
+//  Hesham Waleed Fawzi
 // ============================================================================
-void run_MisereTicTacToe() {
+void run_MisereTicTacToe()
+{
     auto ui = std::make_shared<MisereConsoleUI>();
     auto players = ui->setup_players();
     auto board = std::make_shared<MisereXOBoard>();
     bgf::GameEngine<char> engine(board, players, ui);
     engine.run();
 }
-void run_DiamondTicTacToe() {
+void run_DiamondTicTacToe()
+{
     auto ui = std::make_shared<DiamondConsoleUI>();
     auto players = ui->setup_players();
     auto board = std::make_shared<DiamondXOBoard>();
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+//============================================================================
+// Abdelrahman Amged Mosad
+//============================================================================
+void fourinrow()
+{
+    auto ui = std::make_shared<bgf::fourConsoleUI>();
+    auto board = std::make_shared<bgf::fourBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+};
+
+void sus()
+{
+    auto board = std::make_shared<bgf::susBoard>();
+    auto ui = std::make_shared<bgf::susConsoleUI>();
+    auto players = ui->setup_players();
     bgf::GameEngine<char> engine(board, players, ui);
     engine.run();
 }
@@ -112,27 +142,27 @@ int main()
     while (true)
     {
         std::cout << "\n==================================================\n"
-            << "              Board Games Menu               \n"
-            << "==================================================\n"
-            << "--- Group Task Games ---\n"
-            << "1. Memory X-O (3x3)\n"
-            << "2. Numerical Tic-Tac-Toe (3x3)\n"
-            << "3. Infinity Tic-Tac-Toe (3x3)\n"
-            << "\n---  Abdelrahman Amgad  ---\n"
-            << "4. SUS (3x3) \n"
-            << "5. Four-in-a-row (6x7) \n"
-            << "\n---  Omar Ayman  ---\n"
-            << "6. 5x5 Tic-Tac-Toe (5x5)\n"
-            << "7. Word Tic-Tac-Toe (3x3)\n"
-            << "\n---  Hesham Waleed  ---\n"
-            << "8. Misere Tic-Tac-Toe (3x3) \n"
-            << "9. Diamond Tic-Tac-Toe (5x5) \n"
-            << "\n---  Yassine Awadallah  ---\n"
-            << "10. 4x4 Tic-Tac-Toe (4x4)\n"
-            << "11. Pyramid Tic-Tac-Toe (3x5)\n"
-            << "==================================================\n"
-            << "0. Exit\n"
-            << "Choose a game: ";
+                  << "              Board Games Menu               \n"
+                  << "==================================================\n"
+                  << "--- Group Task Games ---\n"
+                  << "1. Memory X-O (3x3)\n"
+                  << "2. Numerical Tic-Tac-Toe (3x3)\n"
+                  << "3. Infinity Tic-Tac-Toe (3x3)\n"
+                  << "\n---  Abdelrahman Amgad  ---\n"
+                  << "4. SUS (3x3) \n"
+                  << "5. Four-in-a-row (6x7) \n"
+                  << "\n---  Omar Ayman  ---\n"
+                  << "6. 5x5 Tic-Tac-Toe (5x5)\n"
+                  << "7. Word Tic-Tac-Toe (3x3)\n"
+                  << "\n---  Hesham Waleed  ---\n"
+                  << "8. Misere Tic-Tac-Toe (3x3) \n"
+                  << "9. Diamond Tic-Tac-Toe (5x5) \n"
+                  << "\n---  Yassine Awadallah  ---\n"
+                  << "10. 4x4 Tic-Tac-Toe (4x4)\n"
+                  << "11. Pyramid Tic-Tac-Toe (3x5)\n"
+                  << "==================================================\n"
+                  << "0. Exit\n"
+                  << "Choose a game: ";
 
         int choice;
         if (!(std::cin >> choice))
@@ -161,11 +191,11 @@ int main()
         }
         else if (choice == 4)
         {
-            
+            fourinrow();
         }
         else if (choice == 5)
         {
-
+            sus();
         }
         else if (choice == 6)
         {
